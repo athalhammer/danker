@@ -6,7 +6,7 @@
 * Configure/build rtfd.org.
 * Build and push to pypi.org:
   ```
-     python3 setup.py sdist bdist_wheel
+     python3 -m build
      python3 -m twine upload --repository-url https://test.pypi.org/legacy/ dist/*           # test
      twine upload dist/*                                                                     # prod
   ```

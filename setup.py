@@ -15,12 +15,14 @@ setup(
     long_description_content_type="text/markdown",
     packages=['danker'],
     classifiers=[
-        'Programming Language :: Python :: 3.8',
-        'Programming Language :: Python :: 3.9',
-        'License :: OSI Approved :: GNU General Public License v3 (GPLv3)',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
+        'License: GPL-3.0-only',
         'Operating System :: OS Independent',
         'Topic :: Scientific/Engineering :: Information Analysis',
     ],
-    python_requires='>=3.8',
+    python_requires='>=3.11',
     install_requires=[]
 )
