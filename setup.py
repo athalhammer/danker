@@ -11,6 +11,7 @@ setup(
     author_email='andreas@thalhammer.bayern',
     description='Compute PageRank on large graphs with ' +
                 'off-the-shelf hardware.',
+    license_expression='GPL-3.0-or-later',
     long_description=long_description,
     long_description_content_type="text/markdown",
     packages=['danker'],
@@ -19,7 +20,6 @@ setup(
         'Programming Language :: Python :: 3.12',
         'Programming Language :: Python :: 3.13',
         'Programming Language :: Python :: 3.14',
-        'License: GPL-3.0-only',
         'Operating System :: OS Independent',
         'Topic :: Scientific/Engineering :: Information Analysis',
     ],
