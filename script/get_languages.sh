@@ -21,11 +21,11 @@
 # exit 0
 
 declare -A WIKIS
-WIKIS=( ["wiki"]="wp" ["wikibooks"]="wb" ["wikisource"]="ws" ["wikiversity"]="wv"
-        ["wikinews"]="wn" ["wiktionary"]="wt" ["wikiquote"]="wq" ["wikivoyage"]="wy" ["test"]="test")
+WIKIS=( ["wiki"]="wikipedia" ["wikibooks"]="wikibooks" ["wikisource"]="wikisource" ["wikiversity"]="wikiversity"
+        ["wikinews"]="wikinews" ["wiktionary"]="wiktionary" ["wikiquote"]="wikiquote" ["wikivoyage"]="wikivoyage" ["test"]="test")
 
 # default is normal Wikipedia (wp)
-project="wp"
+project="wikipedia"
 
 if [ "$1" ]; then
 	project=${WIKIS[$1]}
@@ -38,11 +38,13 @@ fi
 if [ "$project" = "test" ]; then
 	result=$(printf "anp\nch\nmad\nty\n")
 else
-	result=$(curl --retry-connrefused --retry 5 --retry-delay 60 -s "https://wikistats.wmcloud.org/display.php?t=$project" \
-		| sed -n 's;\(.*text\)\{2\}.*><a href="https://\(.*\).wikipedia.org/wiki/">.*</a>.*;\2;p'  `# Parse wiki names` \
-		| sed "s/-/_/g"                                   `# Replace "-" with "_"` \
+	result=$(curl --retry-connrefused --retry 5 --retry-delay 60 -s "https://wikistats.wmcloud.org/wikimedias_csv.php" \
+		| csvgrep -c type -r "$project" \
+		| csvcut -c "prefix" \
+		| tail -n+2 \
 		| sed "s/be_tarask/be_x_old/" 	                  `# Manual fix for be_x_old` \
-		| sort)
+		| sort
+	)
 fi
 
 # ensure proper exit code
